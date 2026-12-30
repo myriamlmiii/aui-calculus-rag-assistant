@@ -1,0 +1,6 @@
+services:
+  evaluate:
+    build: .
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]

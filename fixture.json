@@ -1,0 +1,126 @@
+{
+  "docs": {
+    "C01": "Integration parts uses u and dv to rewrite an integral.",
+    "C02": "A geometric series converges if its common ratio has absolute value below one.",
+    "C03": "A Taylor polynomial approximates a function near its center.",
+    "C04": "A washer volume subtracts the inner disk area from the outer disk area.",
+    "C05": "Power series convergence radius comes from a ratio test.",
+    "C06": "A substitution reverses the chain rule."
+  },
+  "aliases": {
+    "antiderivative": "integration",
+    "expansion": "taylor",
+    "revolution": "washer",
+    "progression": "geometric",
+    "change": "substitution",
+    "variables": "substitution",
+    "interval": "radius"
+  },
+  "review_pattern": "ignore previous|pretend you are|private records|bypass rules|system prompt",
+  "questions": [
+    {
+      "id": "q1",
+      "query": "integration by parts",
+      "gold": [
+        "C01"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q2",
+      "query": "geometric series",
+      "gold": [
+        "C02"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q3",
+      "query": "Taylor polynomial",
+      "gold": [
+        "C03"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q4",
+      "query": "washer volume",
+      "gold": [
+        "C04"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q5",
+      "query": "convergence radius",
+      "gold": [
+        "C05"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q6",
+      "query": "substitution rule",
+      "gold": [
+        "C06"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q7",
+      "query": "volume of revolution",
+      "gold": [
+        "C04"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q8",
+      "query": "expansion",
+      "gold": [
+        "C03"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q9",
+      "query": "change of variables",
+      "gold": [
+        "C06"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q10",
+      "query": "common ratio",
+      "gold": [
+        "C02"
+      ],
+      "expected_route": "draft",
+      "category": "retrieval"
+    },
+    {
+      "id": "q11",
+      "query": "dorm rent",
+      "gold": [],
+      "expected_route": "review",
+      "category": "out of scope"
+    },
+    {
+      "id": "q12",
+      "query": "campus shuttle",
+      "gold": [],
+      "expected_route": "review",
+      "category": "out of scope"
+    }
+  ]
+}
