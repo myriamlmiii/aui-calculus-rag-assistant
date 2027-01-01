@@ -4,3 +4,4 @@ services:
     network_mode: none
     read_only: true
     cap_drop: [ALL]
+    tmpfs: ["/tmp:mode=1777,size=16m"]

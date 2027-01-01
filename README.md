@@ -4,6 +4,32 @@
 
 [Case study](https://www.meriemlmoubariki.pro/work/calculus-tutor) · [Try sample notes](https://myriamlmiii.github.io/myriamlmiii/#tutor) · [Evaluation](#evaluation)
 
+## Run a citation check
+
+Why does a search for **expansion** return a slide that never uses that word? Try both retrieval modes against the same six synthetic slides. You need Python 3.10+ with SQLite. No model, account or network connection is required.
+
+```sh
+python3 course.py build fixture.json notes.sqlite3
+python3 course.py ask notes.sqlite3 "expansion" --mode bm25
+python3 course.py ask notes.sqlite3 "expansion"
+python3 course.py ask notes.sqlite3 "Taylor campus shuttle"
+python3 -m unittest discover -v
+```
+
+| Question | What you should see |
+| --- | --- |
+| expansion, BM25 only | No literal match. The result goes to review with an empty citation list. |
+| expansion, fusion | The alias adds “taylor”. Slide C03 says “A Taylor polynomial approximates a function near its center.” |
+| Taylor campus shuttle | Only one of three terms matches. The system withholds the slide and requests review. |
+
+[course.py](course.py) builds an inverted index with term frequencies and slide lengths. Each search opens it read-only. The returned quotes come directly from the indexed text. The example ends at evidence selection, before answer generation.
+
+To try your own sample notes, save the following JSON and build it under a **new** index filename. The builder refuses to overwrite an existing file. Use invented English notes. The tokenizer handles ASCII letters and digits, and the database stores slide text in plain text.
+
+```json
+{"docs": {"L1": "A sequence has a limit if its terms approach a fixed value."}, "aliases": {"converges": "limit"}}
+```
+
 ## Application architecture
 
 ```mermaid
@@ -43,11 +69,11 @@ python3 -m unittest discover -v
 
 [Golden questions](fixture.json) · [Machine-readable results](results.json) · [Scorer](evaluate.py)
 
-The offline demo uses six invented passages. It compares BM25 against reciprocal rank fusion of BM25 and a second BM25 search expanded with a small alias dictionary. For each ranked list a document receives 1 / (60 + rank). The trace prints document IDs, decision, elapsed time and the threshold. It omits the message text.
+The offline demo uses six invented passages. It compares BM25 against reciprocal rank fusion of BM25 and a second BM25 search expanded with a small alias dictionary. For each ranked list a document receives 1 / (60 + rank). Both modes use the same alias-aware coverage check so the comparison isolates ranking. The trace prints document IDs, decision, elapsed time and the threshold. It omits the message text.
 
 Confidence here means the fraction of query terms matched by the top passage after alias expansion. It is a heuristic. A score below 0.49 sends the case to review. Context precision divides unique relevant hits by returned passages. Context recall counts gold passage IDs covered, so it equals Recall@2 here. No generation quality is inferred from those scores.
 
-The questions and the aliases were written together. These are regression tests, not an independent benchmark. The public implementation runs locally with Python 3.10+ and no accounts or network calls.
+The questions and the aliases were written together. These cases check for regressions. Independent evaluation needs a separate set of questions. The public implementation runs locally with Python 3.10+ and no accounts or network calls.
 
 
 ## Run in Docker
